@@ -2,22 +2,22 @@
 
 Personal portfolio site for bioinformatics, computational biology and applied machine learning.
 
-Live at **[juzzi786.github.io](https://juzzi786.github.io)**
+Live at zuzer53[**.github.io**](https://juzzi786.github.io)
 
----
+\---
 
 ## Stack
 
 Static HTML generated from a single `content.json` file via `build.py`. No framework, no package manager, no build toolchain — only Python 3.9+ required.
 
-- **Content** → `content.json`
-- **Styles** → `assets/styles.css` (design tokens, 12-column grid, type scale)
-- **JS** → `assets/main.js` (6 KB, progressive enhancement only — mobile drawer, scroll-spy, copy-email, footer year)
-- **Renderer** → `build.py` (one function per component)
+* **Content** → `content.json`
+* **Styles** → `assets/styles.css` (design tokens, 12-column grid, type scale)
+* **JS** → `assets/main.js` (6 KB, progressive enhancement only — mobile drawer, scroll-spy, copy-email, footer year)
+* **Renderer** → `build.py` (one function per component)
 
 The site works fully with JavaScript disabled. Project write-ups are native `<details>` elements, smooth scrolling is CSS, and every link is a real anchor.
 
----
+\---
 
 ## Run locally
 
@@ -35,7 +35,7 @@ Outputs: `index.html`, `404.html`, `assets/favicon.svg`, `assets/og-image.svg`.
 
 The build validates content on every run and warns on: duplicate project IDs, a publication pointing at a nonexistent project, a broken nav anchor, or a missing CV file.
 
----
+\---
 
 ## Project structure
 
@@ -47,12 +47,12 @@ assets/
   main.js             ← progressive enhancements
   favicon.svg         ← generated
   og-image.svg        ← generated share card
-  Zuzer_Chathiwala_Resume.pdf
+  Zuzer\_Chathiwala\_Resume.pdf
 index.html            ← generated (do not edit directly)
 404.html              ← generated (do not edit directly)
 ```
 
----
+\---
 
 ## Editing content
 
@@ -73,9 +73,9 @@ Append to `projects.items`:
   "summary": "Two or three sentences.",
   "problem": "What was hard and why it mattered.",
   "contribution": "What you personally did.",
-  "pipeline": ["Stage 1", "Stage 2", "Final stage"],
-  "tools": ["Python", "DESeq2"],
-  "outputs": [
+  "pipeline": \["Stage 1", "Stage 2", "Final stage"],
+  "tools": \["Python", "DESeq2"],
+  "outputs": \[
     { "label": "Paper title", "venue": "IEEE …", "status": "Published" }
   ]
 }
@@ -93,7 +93,7 @@ Add to the matching group in `publications.groups`:
   "venue": "2026 IEEE Conference on Something (ABC)",
   "year": "2026",
   "status": "Published",
-  "authors": ["First Author", "Zuzer Chathiwala"],
+  "authors": \["First Author", "Zuzer Chathiwala"],
   "doi": "10.1109/…",
   "project": "project-id"
 }
@@ -105,26 +105,26 @@ Author entries matching `profile.name` are highlighted automatically. Set `doi` 
 
 Drop the new PDF into `assets/` and update `profile.cv.file`, then rebuild. The build fails if the file is missing.
 
----
+\---
 
 ## Design tokens
 
 Defined at the top of `assets/styles.css`:
 
-| Token | Value | Use |
-|---|---|---|
-| `--bg` | `#fafaf7` | Page background |
-| `--bg-sunk` | `#f4f0f0` | Alternating sections |
-| `--ink-strong` | `#0d1b33` | Headings |
-| `--ink` | `#172b4d` | Body text |
-| `--ink-muted` | `#4f5a67` | Secondary text |
-| `--accent` | `#0d9488` | Rules, dots, decorative marks |
-| `--accent-deep` | `#0f766e` | Accent-coloured text (WCAG AA) |
+|Token|Value|Use|
+|-|-|-|
+|`--bg`|`#fafaf7`|Page background|
+|`--bg-sunk`|`#f4f0f0`|Alternating sections|
+|`--ink-strong`|`#0d1b33`|Headings|
+|`--ink`|`#172b4d`|Body text|
+|`--ink-muted`|`#4f5a67`|Secondary text|
+|`--accent`|`#0d9488`|Rules, dots, decorative marks|
+|`--accent-deep`|`#0f766e`|Accent-coloured text (WCAG AA)|
 
 Type: Inter (interface) + IBM Plex Mono (labels, metadata, numerals) via Google Fonts.  
 Layout: 12-column grid, 1320px max width, breakpoints at 40rem / 48rem / 62rem.
 
----
+\---
 
 ## Deploy
 
@@ -139,13 +139,14 @@ The output is static files — any static host works.
 
 ### Other options
 
-- **Netlify Drop** — drag the output folder to [app.netlify.com/drop](https://app.netlify.com/drop), live immediately.
-- **Cloudflare Pages / Vercel** — connect the repo, framework preset "None", build command empty, output directory `.`.
+* **Netlify Drop** — drag the output folder to [app.netlify.com/drop](https://app.netlify.com/drop), live immediately.
+* **Cloudflare Pages / Vercel** — connect the repo, framework preset "None", build command empty, output directory `.`.
 
 If the deploy URL differs from `https://juzzi786.github.io`, update `site.url` in `content.json` and rebuild — it drives the canonical link and link preview metadata.
 
----
+\---
 
 ## License
 
 Content © Zuzer Chathiwala. Code is MIT.
+

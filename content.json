@@ -4,8 +4,8 @@
   "site": {
     "title": "Zuzer Chathiwala — Bioinformatics & Machine Learning",
     "description": "Bioinformatics and machine learning for clinical and genomic data — deep learning on physiological signals, transcriptomics pipelines and cancer genomics. Six publications.",
-    "url": "https://juzzi786.github.io",
-    "_url_note": "Your live origin, no trailing slash. This drives the canonical link, og:url and og:image — social link previews do not work without it. Set for a GitHub Pages repo named Juzzi786.github.io. Change it if you deploy somewhere else or buy a domain, then rebuild.",
+    "url": "https://zuzer53.github.io",
+    "_url_note": "Your live origin, no trailing slash. This drives the canonical link, og:url and og:image — social link previews do not work without it. Set for a GitHub Pages repo named Zuzer53.github.io. Change it if you deploy somewhere else or buy a domain, then rebuild.",
     "locale": "en",
     "themeColor": "#0D9488"
   },
@@ -31,8 +31,8 @@
     "links": [
       {
         "label": "GitHub",
-        "handle": "Juzzi786",
-        "url": "https://github.com/Juzzi786"
+        "handle": "Zuzer53",
+        "url": "https://github.com/zuzer53"
       },
       {
         "label": "Google Scholar",

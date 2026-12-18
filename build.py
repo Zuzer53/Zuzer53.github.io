@@ -125,8 +125,7 @@ def glyph(identifier: str) -> str:
 def hero_figure() -> str:
     """
     Abstract Swiss composition: an alignment-grid motif over a tick track.
-    Decorative and deterministic. It is not plotted from any dataset, and the
-    caption says so.
+    Decorative and deterministic. It is not plotted from any dataset.
     """
     rnd = lcg(20260117)
     parts: list[str] = []
@@ -193,7 +192,6 @@ def hero_figure() -> str:
        xmlns="http://www.w3.org/2000/svg">
     {join(parts)}
   </svg>
-  <figcaption>Decorative composition · alignment-grid motif · not plotted from data</figcaption>
 </figure>"""
 
 
@@ -668,6 +666,20 @@ def render_projects(data: dict) -> str:
                 "No associated publication.</p>"
             )
 
+        result_html = (
+            f'<p class="project__result"><strong>Result</strong> {esc(item["result"])}</p>'
+            if item.get("result")
+            else ""
+        )
+        contribution_html = (
+            f"""<div class="detail-block">
+            <span class="detail-block__label label">My contribution</span>
+            <p>{esc(item['contribution'])}</p>
+          </div>"""
+            if item.get("contribution")
+            else ""
+        )
+
         cards.append(
             f"""<article class="project" id="{esc(item['id'])}">
       <div class="project__top">
@@ -684,6 +696,7 @@ def render_projects(data: dict) -> str:
           </div>
           <h3 class="h3 project__title">{esc(item['title'])}</h3>
           <p class="project__summary">{esc(item['summary'])}</p>
+          {result_html}
           {tags(item['tools'], 'project__tags')}
         </div>
 
@@ -700,10 +713,7 @@ def render_projects(data: dict) -> str:
             <span class="detail-block__label label">The problem</span>
             <p>{esc(item['problem'])}</p>
           </div>
-          <div class="detail-block">
-            <span class="detail-block__label label">My contribution</span>
-            <p>{esc(item['contribution'])}</p>
-          </div>
+          {contribution_html}
           <div class="detail-block">
             <span class="detail-block__label label">Domain</span>
             <p>{esc(item['domain'])}</p>

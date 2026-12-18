@@ -36,7 +36,7 @@
       },
       {
         "label": "Google Scholar",
-        "handle": "Citations",
+        "handle": "Profile",
         "url": "https://scholar.google.com/citations?user=D3QkjmQAAAAJ"
       },
       {
@@ -90,7 +90,7 @@
     "label": "About",
     "heading": "Computation first, biology always.",
     "paragraphs": [
-      "I am in the final year of a B.Tech in Bioinformatics at Marwadi University (NAAC A+). Since August 2026 I am working as a Data Analyst on the core R&D team at Elmentoz Research in Hyderabad, building and testing genomics pipelines.",
+      "I am in the final year of a B.Tech in Bioinformatics at Marwadi University (NAAC A+). Since August 2026 I have been working as a Data Analyst on the core R&D team at Elmentoz Research in Hyderabad, building and testing genomics pipelines.",
       "The through-line in my work is applying predictive modelling to data that was generated to answer a biological or clinical question. In practice that has meant two complementary tracks. On the machine learning side, I have built classifiers and deep learning frameworks on oncology, neurological, hematological and endocrine datasets — ensemble models for breast cancer outcome prediction, a hybrid pipeline for Parkinson's disease diagnosis from clinical and voice features, a first-author classification study on alpha thalassemia variants, a noise-tolerant ensemble for hypothyroid classification, and PyTorch models for automated sleep apnea detection from physiological signals.",
       "I have also contributed to a review of conventional and bioinformatics-led approaches to norovirus detection and surveillance, published in Decoding Infection and Transmission — work that sits closer to pathogen genomics than to the clinical modelling above, and that I would like to do more of.",
       "On the genomics side, I work in Python-based bioinformatics pipelines: quality control, clustering, differential expression and cell-type annotation for single-cell RNA-seq; and differential gene expression, functional enrichment, pathway visualisation and protein–protein interaction network analysis for bulk cancer transcriptomes. My current minor research project uses the TCGA-LIHC cohort to look for prognostic biomarkers and candidate therapeutic targets in hepatocellular carcinoma.",
@@ -101,8 +101,8 @@
 
   "projects": {
     "label": "Selected projects",
-    "heading": "Six projects, two tracks: genomics pipelines and predictive modelling on clinical data.",
-    "note": "Quantitative performance figures for the modelling projects are reported in the published papers, which are linked from each write-up, rather than restated here. Workflow diagrams describe the methods used; they are not depictions of result data.",
+    "heading": "Seven projects, two tracks: genomics pipelines and predictive modelling on clinical data.",
+    "note": "Headline results come from the published papers, which are linked from each write-up.",
     "items": [
       {
         "id": "hepatocellular-carcinoma",
@@ -155,6 +155,7 @@
         "status": "Published — IEEE I3CTCON 2026",
         "domain": "Deep learning · biomedical signals",
         "summary": "Deep learning frameworks in PyTorch for automated detection of sleep apnea events from physiological signals, with feature engineering and signal preprocessing, directed at informing CPAP therapy adjustment.",
+        "result": "84.2% accuracy for the ECG-based detector; 96% for the respiratory and SpO2 detector on 8 pilot records.",
         "problem": "Scoring apnea events from overnight physiological recordings is manual and labour-intensive, which limits how responsively CPAP therapy can be tuned. Automated detection from the signals themselves is a prerequisite for closing that loop.",
         "contribution": "Built the predictive frameworks: signal preprocessing, the engineered feature representation, and the PyTorch model and training setup.",
         "pipeline": [
@@ -176,6 +177,40 @@
         ]
       },
       {
+        "id": "hypothyroid-classification",
+        "title": "Hypothyroid Classification — Noise-Tolerant Ensemble",
+        "kind": "Research project",
+        "period": "2026",
+        "status": "Published — IEEE ASSIC 2026",
+        "domain": "Endocrinology · machine learning",
+        "summary": "A soft-voting ensemble of four classifiers for hypothyroid classification on the UCI thyroid dataset, tested for stability under controlled noise in both features and labels.",
+        "result": "97.10% maximum accuracy and 0.997 AUC in five-fold cross-validation.",
+        "problem": "Noisy measurements, class imbalance and overfitting all undermine models for diagnosing hypothyroidism. A useful classifier has to hold its performance when features and labels are imperfect, and show which clinical variables drive its predictions.",
+        "pipeline": [
+          "UCI thyroid dataset",
+          "Feature selection",
+          "Four base classifiers",
+          "Soft-voting hybrid ensemble",
+          "Feature and label noise testing",
+          "SHAP interpretation"
+        ],
+        "tools": [
+          "Logistic regression",
+          "Random forest",
+          "Gradient boosting",
+          "SVM",
+          "SHAP"
+        ],
+        "outputs": [
+          {
+            "label": "Noise-Tolerant Multi-Model Ensemble for Robust Hypothyroid Classification",
+            "venue": "IEEE ASSIC 2026",
+            "status": "Published",
+            "doi": "10.1109/ASSIC70037.2026.11717313"
+          }
+        ]
+      },
+      {
         "id": "breast-cancer-outcome",
         "title": "Breast Cancer Outcome Prediction — Integrated ML Classifiers",
         "kind": "Research project",
@@ -183,6 +218,7 @@
         "status": "Published — IEEE HTC Japan 2025",
         "domain": "Oncology · machine learning",
         "summary": "Ensemble machine learning classifiers applied to oncology datasets to identify prognostic features and predict survival outcomes in breast cancer.",
+        "result": "90.93% test accuracy with a five-model soft-voting ensemble.",
         "problem": "Prognosis in breast cancer depends on the interaction of many clinical and molecular variables. Single classifiers tend to privilege one slice of that structure; combining them gives a more stable read on which features actually carry prognostic weight.",
         "contribution": "Applied and compared ensemble classifiers in Scikit-learn, and carried out the prognostic feature identification and survival outcome prediction.",
         "pipeline": [
@@ -210,6 +246,7 @@
         "status": "Published — IEEE HTC Japan 2025",
         "domain": "Neurology · machine learning",
         "summary": "A hybrid machine learning pipeline with comparative classifier analysis, designed to maximise diagnostic sensitivity on clinical and voice feature datasets.",
+        "result": "93.35% accuracy with the stacking classifier.",
         "problem": "Voice and clinical measures carry early signal for Parkinson's disease, but which measures and which model configuration give the most sensitive diagnosis is not settled. Sensitivity matters more than raw accuracy when the cost of a missed case is high.",
         "contribution": "Designed the hybrid pipeline and ran the comparative classifier analysis and parameter selection with diagnostic sensitivity as the optimisation target.",
         "pipeline": [
@@ -237,6 +274,7 @@
         "status": "Published — IEEE ASSIC 2025 · first author",
         "domain": "Hematology · machine learning",
         "summary": "A machine learning classification model for distinguishing alpha thalassemia variants, built in Python with Scikit-learn.",
+        "result": "92% accuracy for the best-performing model.",
         "problem": "Alpha thalassemia variants differ in clinical consequence but overlap in routine hematological presentation, which makes variant-level classification from standard measurements a useful screening aid.",
         "contribution": "Built the classification model, including data preparation, model training and evaluation.",
         "pipeline": [
@@ -298,7 +336,7 @@
   "publications": {
     "label": "Publications",
     "heading": "Six publications: one journal article and five IEEE conference papers.",
-    "note": "Titles, venues and author orders below are taken from the registered DOI records, so they are the published versions and may differ slightly from earlier working titles. Author names are listed in published order; mine is highlighted.",
+    "note": "Titles, venues and author orders above are taken from the registered DOI records, so they are the published versions and may differ slightly from earlier working titles. Author names are listed in published order; mine is highlighted.",
     "groups": [
       {
         "name": "Journal articles",
@@ -342,7 +380,7 @@
             ],
             "doi": "10.1109/ASSIC70037.2026.11717313",
             "url": "",
-            "project": ""
+            "project": "hypothyroid-classification"
           },
           {
             "title": "Application of Deep Learning Techniques for Sleep Apnea Detection and CPAP Therapy Adjustment",
@@ -455,7 +493,7 @@
   "interests": {
     "label": "Research interests",
     "heading": "Where I want to take this.",
-    "note": "These are directions I want to work in, grounded in the projects above — not claims of established expertise.",
+    "note": "These are directions I want to work in, grounded in the projects above.",
     "items": [
       {
         "name": "Computational cancer genomics",

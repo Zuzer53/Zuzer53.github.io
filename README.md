@@ -2,7 +2,7 @@
 
 Personal portfolio site for bioinformatics, computational biology and applied machine learning.
 
-Live at zuzer53[**.github.io**](https://juzzi786.github.io)
+Live at [**zuzer53.github.io**](https://zuzer53.github.io)
 
 \---
 
@@ -71,6 +71,7 @@ Append to `projects.items`:
   "status": "Published — IEEE …",
   "domain": "Cancer genomics",
   "summary": "Two or three sentences.",
+  "result": "Headline figure from the paper.",
   "problem": "What was hard and why it mattered.",
   "contribution": "What you personally did.",
   "pipeline": \["Stage 1", "Stage 2", "Final stage"],
@@ -81,7 +82,7 @@ Append to `projects.items`:
 }
 ```
 
-`pipeline` renders as a numbered workflow diagram — no image needed. Project order on the page follows array order.
+`result` and `contribution` are optional. `pipeline` renders as a numbered workflow diagram — no image needed. Project order on the page follows array order.
 
 ### Add a publication
 
@@ -132,17 +133,17 @@ The output is static files — any static host works.
 
 ### GitHub Pages
 
-1. Ensure the repository is named **`Juzzi786.github.io`** (must match your username for the root URL).
+1. Ensure the repository is named **`Zuzer53.github.io`** (must match your username for the root URL).
 2. Push or upload `index.html`, `404.html` and the `assets/` folder to `main`.
 3. **Settings → Pages → Source: Deploy from a branch → `main` / `(root)` → Save.**
-4. Live at `https://juzzi786.github.io` within a minute or two.
+4. Live at `https://zuzer53.github.io` within a minute or two.
 
 ### Other options
 
 * **Netlify Drop** — drag the output folder to [app.netlify.com/drop](https://app.netlify.com/drop), live immediately.
 * **Cloudflare Pages / Vercel** — connect the repo, framework preset "None", build command empty, output directory `.`.
 
-If the deploy URL differs from `https://juzzi786.github.io`, update `site.url` in `content.json` and rebuild — it drives the canonical link and link preview metadata.
+If the deploy URL differs from `https://zuzer53.github.io`, update `site.url` in `content.json` and rebuild — it drives the canonical link and link preview metadata.
 
 \---
 

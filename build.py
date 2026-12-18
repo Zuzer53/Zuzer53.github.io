@@ -357,6 +357,26 @@ def og_image_svg(profile: dict) -> str:
 # --------------------------------------------------------------------------- #
 
 
+def analytics_snippet(site: dict) -> str:
+    """The GA4 tag, or nothing at all when no Measurement ID is configured.
+
+    Emitted only when an ID is present, so the site loads no third-party
+    script by default. Used by both the home page and the 404 page: 404 hits
+    are how you find broken inbound links.
+    """
+    ga_id = (site.get("googleAnalyticsId") or "").strip()
+    if not ga_id:
+        return ""
+    return f"""
+  <script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga_id)}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', '{esc(ga_id)}');
+  </script>"""
+
+
 def render_head(data: dict) -> str:
     site = data["site"]
     profile = data["profile"]
@@ -406,19 +426,7 @@ def render_head(data: dict) -> str:
         f'\n  <meta name="google-site-verification" content="{esc(site["googleSiteVerification"])}">'
         if site.get("googleSiteVerification") else ""
     )
-    analytics = ""
-    ga_id = site.get("googleAnalyticsId", "").strip()
-    if ga_id:
-        # Emitted only when an ID is configured, so the site loads no
-        # third-party script by default.
-        analytics = f"""
-  <script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga_id)}"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){{dataLayer.push(arguments);}}
-    gtag('js', new Date());
-    gtag('config', '{esc(ga_id)}');
-  </script>"""
+    analytics = analytics_snippet(site)
 
     return f"""  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1099,7 +1107,7 @@ def render_404(data: dict) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found — {esc(profile['name'])}</title>
   <meta name="description" content="That page does not exist on {esc(profile['name'])}'s portfolio.">
-  <meta name="robots" content="noindex">
+  <meta name="robots" content="noindex">{analytics_snippet(data["site"])}
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

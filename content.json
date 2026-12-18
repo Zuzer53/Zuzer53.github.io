@@ -8,7 +8,7 @@
     "_url_note": "Your live origin, no trailing slash. This drives the canonical link, og:url and og:image — social link previews do not work without it. Set for a GitHub Pages repo named Zuzer53.github.io. Change it if you deploy somewhere else or buy a domain, then rebuild.",
     "locale": "en",
     "themeColor": "#0D9488",
-    "googleAnalyticsId": "",
+    "googleAnalyticsId": "G-FFEZX82NLJ",
     "_googleAnalyticsId_note": "Your GA4 Measurement ID, e.g. G-XXXXXXXXXX. Leave empty and no analytics script is emitted at all.",
     "googleSiteVerification": "",
     "_googleSiteVerification_note": "The content value of the google-site-verification meta tag from Search Console. Leave empty to emit nothing."

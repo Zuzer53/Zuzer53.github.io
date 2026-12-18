@@ -402,12 +402,30 @@ def render_head(data: dict) -> str:
     if url:
         person["url"] = url + "/"
 
+    verification = (
+        f'\n  <meta name="google-site-verification" content="{esc(site["googleSiteVerification"])}">'
+        if site.get("googleSiteVerification") else ""
+    )
+    analytics = ""
+    ga_id = site.get("googleAnalyticsId", "").strip()
+    if ga_id:
+        # Emitted only when an ID is configured, so the site loads no
+        # third-party script by default.
+        analytics = f"""
+  <script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga_id)}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', '{esc(ga_id)}');
+  </script>"""
+
     return f"""  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(site['title'])}</title>
   <meta name="description" content="{esc(site['description'])}">
   <meta name="author" content="{esc(profile['name'])}">
-  <meta name="theme-color" content="{esc(site['themeColor'])}">{canonical}
+  <meta name="theme-color" content="{esc(site['themeColor'])}">{canonical}{verification}
 
   <meta property="og:type" content="profile">
   <meta property="og:title" content="{esc(site['title'])}">
@@ -417,7 +435,7 @@ def render_head(data: dict) -> str:
   <meta name="twitter:title" content="{esc(site['title'])}">
   <meta name="twitter:description" content="{esc(site['description'])}">
 
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">{analytics}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
@@ -666,6 +684,15 @@ def render_projects(data: dict) -> str:
                 "No associated publication.</p>"
             )
 
+        repo_html = (
+            f"""<div class="detail-block">
+            <span class="detail-block__label label">Code</span>
+            <p><a class="link" href="{esc(item['repo'])}" target="_blank"
+                  rel="noopener noreferrer">View the repository on GitHub</a></p>
+          </div>"""
+            if item.get("repo")
+            else ""
+        )
         result_html = (
             f'<p class="project__result"><strong>Result</strong> {esc(item["result"])}</p>'
             if item.get("result")
@@ -726,6 +753,7 @@ def render_projects(data: dict) -> str:
             <span class="detail-block__label label">Research output</span>
             {output_html}
           </div>
+          {repo_html}
         </div>
       </details>
     </article>"""
@@ -1132,6 +1160,27 @@ def check(data: dict) -> list[str]:
     return problems
 
 
+def sitemap_xml(url: str) -> str:
+    """One-page sitemap. Lastmod is the build date, which is accurate because
+    the whole site is regenerated on every build."""
+    from datetime import date
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"  <url>\n    <loc>{url}/</loc>\n"
+        f"    <lastmod>{date.today().isoformat()}</lastmod>\n"
+        "    <changefreq>monthly</changefreq>\n    <priority>1.0</priority>\n"
+        "  </url>\n</urlset>\n"
+    )
+
+
+def robots_txt(url: str) -> str:
+    body = "User-agent: *\nAllow: /\n"
+    if url:
+        body += f"\nSitemap: {url}/sitemap.xml\n"
+    return body
+
+
 def build(serve: bool = False) -> int:
     data = json.loads(CONTENT.read_text(encoding="utf-8"))
 
@@ -1145,10 +1194,15 @@ def build(serve: bool = False) -> int:
     png = og_image_png(data["profile"], ASSETS / "og-image.png")
     (ROOT / "index.html").write_text(render_index(data), encoding="utf-8")
     (ROOT / "404.html").write_text(render_404(data), encoding="utf-8")
+    site_url = (data["site"].get("url") or "").rstrip("/")
+    (ROOT / "robots.txt").write_text(robots_txt(site_url), encoding="utf-8")
+    if site_url:
+        (ROOT / "sitemap.xml").write_text(sitemap_xml(site_url), encoding="utf-8")
 
     size = (ROOT / "index.html").stat().st_size
     print(f"  built index.html  ({size / 1024:.1f} KB)")
     print("  built 404.html")
+    print("  built robots.txt" + (", sitemap.xml" if site_url else ""))
     print("  built assets/favicon.svg, assets/og-image.svg")
     if png:
         kb = (ASSETS / "og-image.png").stat().st_size / 1024

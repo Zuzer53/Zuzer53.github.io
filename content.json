@@ -7,7 +7,11 @@
     "url": "https://zuzer53.github.io",
     "_url_note": "Your live origin, no trailing slash. This drives the canonical link, og:url and og:image — social link previews do not work without it. Set for a GitHub Pages repo named Zuzer53.github.io. Change it if you deploy somewhere else or buy a domain, then rebuild.",
     "locale": "en",
-    "themeColor": "#0D9488"
+    "themeColor": "#0D9488",
+    "googleAnalyticsId": "",
+    "_googleAnalyticsId_note": "Your GA4 Measurement ID, e.g. G-XXXXXXXXXX. Leave empty and no analytics script is emitted at all.",
+    "googleSiteVerification": "",
+    "_googleSiteVerification_note": "The content value of the google-site-verification meta tag from Search Console. Leave empty to emit nothing."
   },
 
   "profile": {
@@ -21,9 +25,8 @@
       "I am currently a Data Analyst on the core R&D team at Elmentoz Research Pvt. Ltd. while completing my final year of B.Tech Bioinformatics at Marwadi University."
     ],
     "location": "Hyderabad, Telangana, India",
-    "email": "juzerchathiwala@gmail.com",
-    "phone": "",
-    "_phone_note": "Your resume lists +91 93276 01140. It is left out of the published site by default to keep a personal number off a public page. Put it back here to display it in the contact section.",
+    "email": "zuzerchathiwala@gmail.com",
+    "phone": "+91 93276 01140",
     "cv": {
       "file": "assets/Zuzer_Chathiwala_Resume.pdf",
       "label": "Download CV (PDF)"
@@ -46,8 +49,8 @@
       },
       {
         "label": "Email",
-        "handle": "juzerchathiwala@gmail.com",
-        "url": "mailto:juzerchathiwala@gmail.com"
+        "handle": "zuzerchathiwala@gmail.com",
+        "url": "mailto:zuzerchathiwala@gmail.com"
       }
     ],
     "_links_note": "No ORCID or personal site yet. Add an entry here and it appears in the hero, the contact panel, the footer and the page's structured data."
@@ -64,7 +67,7 @@
       {
         "key": "Education",
         "value": "B.Tech Bioinformatics",
-        "detail": "Marwadi University (NAAC A+) · CGPA 8.48 / 10 · Semester 8 ongoing"
+        "detail": "Marwadi University (NAAC A+) · CGPA 8.48 / 10 · Semester 8, graduating February 2027"
       },
       {
         "key": "Research fellowship",
@@ -101,9 +104,46 @@
 
   "projects": {
     "label": "Selected projects",
-    "heading": "Seven projects, two tracks: genomics pipelines and predictive modelling on clinical data.",
+    "heading": "Eight projects, two tracks: genomics pipelines and predictive modelling on clinical data.",
     "note": "Headline results come from the published papers, which are linked from each write-up.",
     "items": [
+      {
+        "id": "ampgen-antifungal-peptides",
+        "repo": "https://github.com/Zuzer53/amp-gen",
+        "title": "AMP-GEN — AI-Guided Antifungal Peptide Design",
+        "kind": "Hackathon project · Biothon 2026",
+        "period": "April 2026",
+        "status": "Built — open source",
+        "domain": "Protein language models · computational drug discovery",
+        "summary": "A peptide prioritization platform built on protein language models: ProtGPT2 and ESM-2 generate candidate antifungal peptides, which are then screened for safety, checked for novelty against reference databases, scored by a configurable multi-objective ranking engine, and structurally validated with ESMFold.",
+        "result": "4,700 lines of modular Python across 9 stages, with a 20-test suite that runs fully offline.",
+        "problem": "Generative models can propose peptide sequences faster than any lab can test them, so the real bottleneck is deciding which candidates deserve a bench slot. Most pipelines also overstate what they have shown: training a classifier on shuffled versions of real peptides teaches it to spot motif order rather than antimicrobial activity, and a composite score with hardcoded weights hides why a candidate ranked where it did.",
+        "contribution": "Designed and built the whole platform: the stage architecture, the generation, safety, novelty, ranking and reporting modules, the Gradio interface, and the test suite. Rebuilt an earlier notebook version to fix its scientific flaws — real curated non-antimicrobial peptides replace scrambled negatives, train/test splitting is identity-aware to stop near-duplicates leaking across the split, pathogen conditioning retrieves real annotated peptides instead of a hardcoded motif, and every scoring weight, gate and safety threshold moved into config files.",
+        "pipeline": [
+          "Retrieval conditioning on annotated reference peptides",
+          "Generation — ProtGPT2 and ESM-2",
+          "Physicochemical descriptors",
+          "Safety screening and gating",
+          "Novelty — alignment and ESM-2 embeddings",
+          "Activity classifier",
+          "Multi-objective ranking",
+          "Structure prediction — ESMFold",
+          "Validation readiness report"
+        ],
+        "tools": [
+          "Python",
+          "PyTorch",
+          "ProtGPT2",
+          "ESM-2",
+          "ESMFold",
+          "Scikit-learn",
+          "Biopython",
+          "FAISS",
+          "Gradio",
+          "pytest"
+        ],
+        "outputs": []
+      },
       {
         "id": "hepatocellular-carcinoma",
         "title": "Integrated Bioinformatics Analysis of Hepatocellular Carcinoma",
@@ -127,6 +167,7 @@
       },
       {
         "id": "single-cell-transcriptomics",
+        "repo": "https://github.com/Zuzer53/wif1-glaucoma-scrnaseq",
         "title": "Single-Cell Transcriptomic Analysis: Differential Expression & Cell-Type Annotation",
         "kind": "Academic project",
         "period": "April 2026",
@@ -212,6 +253,7 @@
       },
       {
         "id": "breast-cancer-outcome",
+        "repo": "https://github.com/Zuzer53/Breast-Cancer-Diagnosis-ML",
         "title": "Breast Cancer Outcome Prediction — Integrated ML Classifiers",
         "kind": "Research project",
         "period": "2024 – 2025",
@@ -240,6 +282,7 @@
       },
       {
         "id": "parkinsons-diagnosis",
+        "repo": "https://github.com/Zuzer53/Parkinson-Disease-Prediction",
         "title": "Parkinson's Disease Diagnosis — Hybrid ML Parameter Optimization",
         "kind": "Research project",
         "period": "2024 – 2025",
@@ -470,6 +513,10 @@
         ]
       },
       {
+        "name": "Protein AI & language models",
+        "items": ["ESM-2", "ESMFold", "ProtGPT2", "Protein structure analysis", "Gradio"]
+      },
+      {
         "name": "Structural bioinformatics",
         "items": [
           "PyMOL", "PDB format", "AlphaFold", "Protein–protein interactions",
@@ -529,7 +576,7 @@
         "degree": "B.Tech Bioinformatics",
         "org": "Marwadi University (NAAC A+), Rajkot, Gujarat",
         "period": "2023 – 2027",
-        "detail": "CGPA 8.48 / 10 · Semester 8 ongoing"
+        "detail": "CGPA 8.48 / 10 · Semester 8, graduating February 2027"
       }
     ],
     "certifications": [
